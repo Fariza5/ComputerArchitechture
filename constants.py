@@ -1,3 +1,37 @@
+"""Fixed numbers that describe the CHIP-8 machine.
+
+Keeping them here (instead of typing 4096 or 0x200 all over the code)
+means each number has a name and is defined in exactly one place.
+"""
+
+# ---- Memory layout ----
+MEMORY_SIZE = 4096          # 4 KB of RAM, addresses 0x000 - 0xFFF
+FONT_START_ADDRESS = 0x050  # where the built-in hex font is stored
+PROGRAM_START_ADDRESS = 0x200  # where every CHIP-8 program (ROM) is loaded
+MAX_ROM_SIZE = MEMORY_SIZE - PROGRAM_START_ADDRESS  # 3584 bytes
+
+# ---- CPU ----
+NUM_REGISTERS = 16  # V0 ... VF
+STACK_SIZE = 16     # maximum depth of nested subroutine calls
+NUM_KEYS = 16       # keypad keys 0x0 ... 0xF
+
+# ---- Display ----
+DISPLAY_WIDTH = 64
+DISPLAY_HEIGHT = 32
+
+# ---- Team colours (variant sheet: "amber on black"), RGB ----
+COLOR_PIXEL_ON = (255, 176, 0)   # amber
+COLOR_PIXEL_OFF = (0, 0, 0)      # black
+
+# ---- Font ----
+# Each character is 5 bytes tall; every byte is one row of 8 pixels
+# (only the left 4 bits are used). Example for "0":
+#   0xF0 = 1111 0000   ****
+#   0x90 = 1001 0000   *  *
+#   0x90 = 1001 0000   *  *
+#   0x90 = 1001 0000   *  *
+#   0xF0 = 1111 0000   ****
+FONT_CHAR_SIZE = 5
 
 FONTSET = [
     0xF0, 0x90, 0x90, 0x90, 0xF0,  # 0

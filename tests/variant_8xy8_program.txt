@@ -1,0 +1,47 @@
+Team A variant instruction test: 8XY8
+VX = low byte of VX * VY, VF = high byte of VX * VY
+
+Test case: 25 * 20 = 500 = 0x01F4  ->  VX = 0xF4 (244), VF = 0x01 (1)
+Expected screen:   line 1 shows "244"  (low byte,  in decimal)
+                   line 2 shows "001"  (high byte, in decimal)
+
+Binary file: roms/variant_8xy8.ch8
+
+Addr  Opcode  Meaning
+----  ------  ----------------------------------------------------
+200   6019    V0 = 0x19 (25)
+202   6114    V1 = 0x14 (20)
+204   8018    V0 = low(V0*V1) = 0xF4, VF = high(V0*V1) = 0x01   <-- 8XY8
+206   8EF0    VE = VF   (save high byte: drawing will overwrite VF)
+208   A300    I = 0x300 (scratch memory)
+20A   F033    BCD of V0 -> mem[300..302] = 2, 4, 4
+20C   F265    V0, V1, V2 = 2, 4, 4
+20E   6A00    VA = 0   (x position)
+210   6B00    VB = 0   (y position)
+212   F029    I = font address of digit V0
+214   DAB5    draw digit at (VA, VB)
+216   7A05    x += 5
+218   F129    I = font address of digit V1
+21A   DAB5    draw
+21C   7A05    x += 5
+21E   F229    I = font address of digit V2
+220   DAB5    draw
+222   A303    I = 0x303
+224   FE33    BCD of VE -> mem[303..305] = 0, 0, 1
+226   F265    V0, V1, V2 = 0, 0, 1
+228   6A00    x = 0
+22A   6B08    y = 8    (second line)
+22C   F029    I = font(V0)
+22E   DAB5    draw
+230   7A05    x += 5
+232   F129    I = font(V1)
+234   DAB5    draw
+236   7A05    x += 5
+238   F229    I = font(V2)
+23A   DAB5    draw
+23C   123C    jump to itself (end of program)
+
+Hex (for typing into the .ch8 file / for the report):
+6019 6114 8018 8EF0 A300 F033 F265 6A00 6B00 F029 DAB5 7A05 F129 DAB5
+7A05 F229 DAB5 A303 FE33 F265 6A00 6B08 F029 DAB5 7A05 F129 DAB5 7A05
+F229 DAB5 123C
