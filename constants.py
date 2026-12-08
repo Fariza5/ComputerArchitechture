@@ -19,6 +19,18 @@ NUM_KEYS = 16       # keypad keys 0x0 ... 0xF
 DISPLAY_WIDTH = 64
 DISPLAY_HEIGHT = 32
 
+# ---- Console (Week 2) ----
+PIXEL_SIZE = 10                          # each CHIP-8 pixel = 10x10 square
+WINDOW_WIDTH = DISPLAY_WIDTH * PIXEL_SIZE    # 640
+WINDOW_HEIGHT = DISPLAY_HEIGHT * PIXEL_SIZE  # 320
+FRAMES_PER_SECOND = 60
+INSTRUCTIONS_PER_FRAME = 11              # professor: about 10-12
+
+# ---- Sound ----
+BEEP_FREQUENCY = 440      # Hz (musical note A)
+BEEP_VOLUME = 0.25        # 0.0 - 1.0
+AUDIO_SAMPLE_RATE = 44100
+
 # ---- Team colours (variant sheet: "amber on black"), RGB ----
 COLOR_PIXEL_ON = (255, 176, 0)   # amber
 COLOR_PIXEL_OFF = (0, 0, 0)      # black

@@ -257,12 +257,34 @@ class Chip8:
                 self.unknown_opcode(opcode)
 
     def cycle(self):
-        """One full CPU step: fetch, (trace), decode + execute."""
+        """One full CPU step: fetch, (trace), decode + execute.
+        Returns the executed opcode."""
         instruction_address = self.PC
         opcode = self.fetch()
         if self.trace:
             print(self.trace_line(instruction_address, opcode))
         self.execute(opcode)
+        return opcode
+
+    def run_frame(self, instructions_per_frame):
+        """Everything the machine does in ONE frame (1/60 s):
+        run a few instructions, then decrease the timers ONCE.
+
+        "Display wait" quirk (original COSMAC VIP): after a DXYN draw the
+        real machine waited for the next screen refresh, so we end the
+        frame early right after a draw instruction.
+        """
+        for _ in range(instructions_per_frame):
+            opcode = self.cycle()
+            if opcode & 0xF000 == 0xD000:
+                break
+        self.tick_timers()
+
+    def restart(self):
+        """Reset the machine and load the same ROM again."""
+        self.reset()
+        if self.rom_path is not None:
+            self.load_rom(self.rom_path)
 
     def unknown_opcode(self, opcode):
         raise Chip8Error(
